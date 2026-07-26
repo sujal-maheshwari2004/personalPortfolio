@@ -23,7 +23,7 @@ export default function SplitText({ text, className, as: Tag = "span", delay = 0
         played.current = true;
         io.disconnect();
         animate(el.querySelectorAll("[data-letter]"), {
-          y: ["115%", "0%"],
+          translateY: ["115%", "0%"],
           rotate: [6, 0],
           delay: stagger(26, { start: delay }),
           duration: 800,
@@ -33,7 +33,20 @@ export default function SplitText({ text, className, as: Tag = "span", delay = 0
       { threshold: 0.25 }
     );
     io.observe(el);
-    return () => io.disconnect();
+    // fail-open: if the cascade hasn't played by now (missed observer,
+    // library error), snap the letters visible — the name always shows
+    const t = setTimeout(() => {
+      if (played.current) return;
+      played.current = true;
+      io.disconnect();
+      el.querySelectorAll("[data-letter]").forEach((n) => {
+        n.style.transform = "none";
+      });
+    }, 2500);
+    return () => {
+      io.disconnect();
+      clearTimeout(t);
+    };
   }, [reduce, delay]);
 
   if (reduce) {
@@ -57,7 +70,11 @@ export default function SplitText({ text, className, as: Tag = "span", delay = 0
               <span
                 key={ci}
                 data-letter
-                className="inline-block origin-bottom-left translate-y-[115%] will-change-transform"
+                className="inline-block origin-bottom-left will-change-transform"
+                // Tailwind v4 translate-* uses the CSS `translate` property,
+                // which anime.js does not drive — initial offset must live on
+                // `transform` so the animation actually moves the letters.
+                style={{ transform: "translateY(115%)" }}
               >
                 {ch}
               </span>

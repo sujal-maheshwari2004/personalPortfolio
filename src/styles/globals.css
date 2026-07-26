@@ -218,6 +218,16 @@ html.lenis body {
   animation-direction: reverse;
 }
 
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
 @keyframes spot-drift {
   0% {
     transform: translate3d(0, 0, 0);

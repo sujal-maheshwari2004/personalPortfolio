@@ -8,6 +8,7 @@ import NumberTicker from "@/components/motion/NumberTicker";
 import Aurora from "@/components/motion/Aurora";
 import Scramble from "@/components/motion/Scramble";
 import SplitText from "@/components/motion/SplitText";
+import ScrollMorph from "@/components/motion/ScrollMorph";
 import Magnetic from "@/components/motion/Magnetic";
 import Stamp from "@/components/Stamp";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -62,6 +63,8 @@ export default function Hero() {
       ) : (
         <Aurora />
       )}
+
+      <ScrollMorph progress={scrollYProgress} />
 
       <Stamp className="absolute right-[max(2rem,calc((100vw-1100px)/2))] top-32 z-10 hidden lg:block" />
 

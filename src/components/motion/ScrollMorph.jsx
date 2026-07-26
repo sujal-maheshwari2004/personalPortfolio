@@ -1,12 +1,13 @@
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "motion/react";
-import { animate, svg } from "animejs";
+import { motion, useReducedMotion, useTransform, useMotionValueEvent } from "motion/react";
+import { createTimeline, svg } from "animejs";
 
 /**
- * Scroll-morphing centerpiece (a nod to animejs.com): a fixed line-art
- * glyph in the right margin that morphs into a new geometric form each
- * time a section crosses the viewport center, slowly spinning throughout.
- * Desktop (xl+) only; hidden under reduced motion.
+ * The hero's living centerpiece (a nod to animejs.com): a large line-art
+ * glyph behind the name whose morphing is scrubbed by scroll — the anime.js
+ * timeline is seeked from scroll progress, so scrolling drives the shape
+ * forward and back through its forms. Breathes (slow scale pulse) and
+ * rotates while idle. Mount inside the hero with its scroll progress.
  */
 const SHAPES = [
   // compass star
@@ -23,56 +24,63 @@ const SHAPES = [
   "M75 15 H125 V75 H185 V125 H125 V185 H75 V125 H15 V75 H75 Z",
 ];
 
-export default function ScrollMorph() {
+const glyphFrame =
+  "pointer-events-none absolute right-[2%] top-1/2 z-[1] hidden -translate-y-1/2 md:block";
+
+export default function ScrollMorph({ progress }) {
   const reduce = useReducedMotion();
   const pathRef = useRef(null);
   const targetsRef = useRef([]);
-  const current = useRef(0);
+  const tlRef = useRef(null);
+  const parallax = useTransform(progress, [0, 1], [0, -90]);
 
   useEffect(() => {
-    if (reduce) return;
-    const sections = Array.from(document.querySelectorAll("main section[id]"));
-    if (!sections.length) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const idx = sections.indexOf(e.target) % SHAPES.length;
-          if (idx === current.current || !pathRef.current) return;
-          current.current = idx;
-          animate(pathRef.current, {
-            d: svg.morphTo(targetsRef.current[idx]),
-            duration: 900,
-            ease: "inOut(3)",
-          });
-        });
-      },
-      // fire when a section occupies the middle band of the viewport
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    if (reduce || !pathRef.current) return;
+    const tl = createTimeline({
+      autoplay: false,
+      defaults: { ease: "inOut(2)", duration: 800 },
+    });
+    SHAPES.forEach((_, i) => {
+      if (i === 0) return;
+      tl.add(pathRef.current, { d: svg.morphTo(targetsRef.current[i]) });
+    });
+    tlRef.current = tl;
+    return () => {
+      tlRef.current = null;
+      tl.revert();
+    };
   }, [reduce]);
 
-  if (reduce) return null;
+  useMotionValueEvent(progress, "change", (v) => {
+    const tl = tlRef.current;
+    if (tl) tl.seek(Math.min(1, Math.max(0, v)) * tl.duration);
+  });
+
+  const glyph = (spin) => (
+    <svg
+      viewBox="0 0 200 200"
+      className={spin ? "size-[52vmin] animate-spin [animation-duration:80s]" : "size-[52vmin]"}
+    >
+      <path ref={pathRef} d={SHAPES[0]} fill="none" stroke="var(--spot)" strokeWidth="1.25" />
+      <defs>
+        {SHAPES.map((d, i) => (
+          <path key={d} ref={(el) => (targetsRef.current[i] = el)} d={d} />
+        ))}
+      </defs>
+    </svg>
+  );
+
+  if (reduce) {
+    return (
+      <div aria-hidden className={`${glyphFrame} opacity-25`}>
+        {glyph(false)}
+      </div>
+    );
+  }
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed left-[2vw] top-1/2 z-30 hidden -translate-y-1/2 2xl:block print:hidden"
-    >
-      <svg
-        viewBox="0 0 200 200"
-        className="size-[18vmin] animate-spin opacity-30 [animation-duration:90s]"
-      >
-        <path ref={pathRef} d={SHAPES[0]} fill="none" stroke="var(--spot)" strokeWidth="1.5" />
-        <defs>
-          {SHAPES.map((d, i) => (
-            <path key={d} ref={(el) => (targetsRef.current[i] = el)} d={d} />
-          ))}
-        </defs>
-      </svg>
-    </div>
+    <motion.div style={{ y: parallax }} aria-hidden className={`${glyphFrame} opacity-40`}>
+      <div className="[animation:breathe_8s_ease-in-out_infinite]">{glyph(true)}</div>
+    </motion.div>
   );
 }

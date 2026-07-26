@@ -9,7 +9,6 @@ import OpenSource from "@/components/OpenSource";
 import Contact from "@/components/Contact";
 import SideIndex from "@/components/SideIndex";
 import VelocityMarquee from "@/components/motion/VelocityMarquee";
-import ScrollMorph from "@/components/motion/ScrollMorph";
 import useDocumentMeta from "@/hooks/useDocumentMeta";
 import { scrollToId } from "@/lib/scroll";
 
@@ -32,7 +31,6 @@ export default function Home() {
   return (
     <>
       <SideIndex />
-      <ScrollMorph />
       <Hero />
       <About />
       <Experience />
