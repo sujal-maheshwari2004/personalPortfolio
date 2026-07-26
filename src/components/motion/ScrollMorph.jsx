@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useTransform, useMotionValueEvent } from "motion/react";
-import { createTimeline, svg } from "animejs";
+import { animate, createTimeline, svg, utils } from "animejs";
 
 /**
  * The hero's living centerpiece (a nod to animejs.com): a large line-art
@@ -36,6 +36,17 @@ export default function ScrollMorph({ progress }) {
 
   useEffect(() => {
     if (reduce || !pathRef.current) return;
+
+    // birth: the glyph draws its own outline on arrival, then hands its
+    // stroke back so morphing isn't fighting the dash pattern
+    const [drawable] = svg.createDrawable(pathRef.current);
+    const draw = animate(drawable, {
+      draw: ["0 0", "0 1"],
+      duration: 1600,
+      ease: "inOut(2)",
+      onComplete: () => utils.set(pathRef.current, { strokeDasharray: "none" }),
+    });
+
     const tl = createTimeline({
       autoplay: false,
       defaults: { ease: "inOut(2)", duration: 800 },
@@ -47,6 +58,7 @@ export default function ScrollMorph({ progress }) {
     tlRef.current = tl;
     return () => {
       tlRef.current = null;
+      draw.revert();
       tl.revert();
     };
   }, [reduce]);
