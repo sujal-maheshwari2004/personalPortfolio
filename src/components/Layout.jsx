@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useReducedMotion } from "motion/react";
 import { Toaster } from "sonner";
 import Navbar from "./Navbar";
-import { Grain, PageFrame } from "./Chrome";
+import { Grain, PageFrame, ScrollReadout } from "./Chrome";
 import PageTransition, { RouteCurtain } from "./motion/PageTransition";
 import useSmoothScroll from "../hooks/useSmoothScroll";
 import { links } from "../data";
@@ -70,6 +70,7 @@ export default function Layout() {
         Skip to content
       </a>
       <PageFrame />
+      <ScrollReadout />
       <Navbar />
       <main id="main" className="relative overflow-x-hidden">
         <Suspense fallback={<RouteFallback />}>

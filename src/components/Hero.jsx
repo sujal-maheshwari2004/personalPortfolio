@@ -7,6 +7,7 @@ import { RevealGroup, revealItem } from "@/components/motion/Reveal";
 import NumberTicker from "@/components/motion/NumberTicker";
 import Aurora from "@/components/motion/Aurora";
 import Scramble from "@/components/motion/Scramble";
+import SplitText from "@/components/motion/SplitText";
 import Magnetic from "@/components/motion/Magnetic";
 import Stamp from "@/components/Stamp";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -81,15 +82,12 @@ export default function Hero() {
             <Scramble text="Open to opportunities — 2026" />
           </motion.div>
 
-          {/* name */}
-          <motion.h1
-            variants={revealItem}
-            className="mt-6 font-serif text-[clamp(64px,12vw,150px)] font-normal leading-[0.86] tracking-[-0.02em] text-foreground"
-          >
-            Sujal
+          {/* name: anime.js letter cascade owns this entrance */}
+          <h1 className="mt-6 font-serif text-[clamp(64px,12vw,150px)] font-normal leading-[0.86] tracking-[-0.02em] text-foreground">
+            <SplitText text="Sujal" />
             <br />
-            <span className="italic">Maheshwari</span>
-          </motion.h1>
+            <SplitText text="Maheshwari" className="italic" delay={140} />
+          </h1>
 
           {/* role + statement */}
           <motion.p

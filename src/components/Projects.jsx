@@ -9,6 +9,26 @@ import SectionHeader from "@/components/SectionHeader";
 import { hasCaseStudy } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+// registration marks at the card corners; brighten with the card's hover
+const TICK_POS = [
+  "-left-[5px] -top-[8px]",
+  "-right-[5px] -top-[8px]",
+  "-left-[5px] -bottom-[8px]",
+  "-right-[5px] -bottom-[8px]",
+];
+
+function CornerTicks() {
+  return TICK_POS.map((pos) => (
+    <span
+      key={pos}
+      aria-hidden
+      className={`pointer-events-none absolute ${pos} font-mono text-[10px] leading-none text-border transition-colors duration-300 group-hover/spot:text-spot`}
+    >
+      +
+    </span>
+  ));
+}
+
 const chipItem = {
   hidden: { opacity: 0, y: 10, scale: 0.92 },
   visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
@@ -70,6 +90,7 @@ function ProjectCard({ project, span, index }) {
           }}
           className="@container relative flex h-full flex-col rounded-[10px] border border-border bg-card p-6 outline-none transition-colors duration-300 hover:border-spot/50 focus-visible:border-spot focus-visible:ring-2 focus-visible:ring-ring/40"
         >
+          <CornerTicks />
           {/* meta row */}
           <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]">
             <span className="text-spot">({index})</span>
