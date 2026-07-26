@@ -8,6 +8,7 @@ import Stack from "@/components/Stack";
 import OpenSource from "@/components/OpenSource";
 import Contact from "@/components/Contact";
 import SideIndex from "@/components/SideIndex";
+import VelocityMarquee from "@/components/motion/VelocityMarquee";
 import useDocumentMeta from "@/hooks/useDocumentMeta";
 import { scrollToId } from "@/lib/scroll";
 
@@ -37,6 +38,7 @@ export default function Home() {
       <Stack />
       <OpenSource />
       <Contact />
+      <VelocityMarquee className="border-t border-border" />
     </>
   );
 }

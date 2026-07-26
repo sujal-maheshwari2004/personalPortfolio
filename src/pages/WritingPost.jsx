@@ -22,7 +22,6 @@ export default function WritingPost() {
       <div className="mx-auto max-w-[680px]">
         <Link
           to="/writing"
-          viewTransition
           className="mb-10 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-spot"
         >
           <ArrowLeft className="size-3.5" /> Writing

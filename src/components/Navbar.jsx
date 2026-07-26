@@ -94,7 +94,6 @@ export default function Navbar() {
           ))}
           <Link
             to="/writing"
-            viewTransition
             className="py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
           >
             <span className="mr-1.5 text-spot/70">W</span>
@@ -156,7 +155,6 @@ export default function Navbar() {
                 <SheetClose asChild>
                   <Link
                     to="/writing"
-                    viewTransition
                     className="flex items-center gap-3 py-3.5 font-mono text-[13px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="text-spot/70">W</span>

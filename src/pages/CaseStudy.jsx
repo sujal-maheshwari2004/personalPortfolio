@@ -49,10 +49,7 @@ export default function CaseStudy() {
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-spot">
           {project?.category || "Case study"}
         </p>
-        <h1
-          className="mt-3 font-serif text-[clamp(40px,7vw,76px)] font-normal leading-[0.95] tracking-[-0.01em] text-foreground"
-          style={{ viewTransitionName: `project-${slug}` }}
-        >
+        <h1 className="mt-3 font-serif text-[clamp(40px,7vw,76px)] font-normal leading-[0.95] tracking-[-0.01em] text-foreground">
           {fm.title}
         </h1>
         {fm.summary && (

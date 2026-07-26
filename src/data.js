@@ -127,6 +127,7 @@ export const projects = [
     tags: ["PyTorch", "LoRA", "DDP", "BPE", "Prometheus", "RoPE"],
     github: "https://github.com/sujal-maheshwari2004/librarian-press",
     pypi: "https://pypi.org/project/librarian-press/",
+    docs: "https://librarian-press-docs.vercel.app/",
   },
 
   // ── Tier 3: High technical depth, not deployed ────────────

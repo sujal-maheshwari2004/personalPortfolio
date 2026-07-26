@@ -1,8 +1,10 @@
 import { useEffect, lazy, Suspense } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { useReducedMotion } from "motion/react";
 import { Toaster } from "sonner";
 import Navbar from "./Navbar";
 import { Grain, PageFrame } from "./Chrome";
+import PageTransition, { RouteCurtain } from "./motion/PageTransition";
 import useSmoothScroll from "../hooks/useSmoothScroll";
 import { links } from "../data";
 
@@ -20,13 +22,23 @@ function RouteFallback() {
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const reduce = useReducedMotion();
   useSmoothScroll();
 
   // Scroll to top on route change (Home handles section deep-links itself).
+  // Delayed so it happens while the route curtain covers the swap.
   useEffect(() => {
-    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
-  }, [pathname]);
+    const toTop = () => {
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+    };
+    if (reduce) {
+      toTop();
+      return;
+    }
+    const t = setTimeout(toTop, 350);
+    return () => clearTimeout(t);
+  }, [pathname, reduce]);
 
   useEffect(() => {
     const brand = "color:#d83a1a;font-weight:700;font-size:13px";
@@ -61,9 +73,10 @@ export default function Layout() {
       <Navbar />
       <main id="main" className="relative overflow-x-hidden">
         <Suspense fallback={<RouteFallback />}>
-          <Outlet />
+          <PageTransition />
         </Suspense>
       </main>
+      <RouteCurtain />
       <footer className="relative z-10 border-t border-border px-6 py-7 print:hidden">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle sm:flex-row">
           <p>Sujal Maheshwari — {new Date().getFullYear()}</p>

@@ -9,6 +9,11 @@ import SectionHeader from "@/components/SectionHeader";
 import { hasCaseStudy } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+const chipItem = {
+  hidden: { opacity: 0, y: 10, scale: 0.92 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } },
+};
+
 const WIDE = "col-span-12 md:col-span-6";
 const FULL = "col-span-12";
 const THIRD = "col-span-12 sm:col-span-6 lg:col-span-4";
@@ -74,8 +79,6 @@ function ProjectCard({ project, span, index }) {
           {study ? (
             <Link
               to={`/work/${project.slug}`}
-              viewTransition
-              style={{ viewTransitionName: `project-${project.slug}` }}
               className="w-fit font-serif text-[22px] font-normal leading-none text-foreground transition-colors hover:text-spot @min-[22rem]:text-[26px]"
             >
               {project.name}
@@ -129,23 +132,26 @@ function ProjectCard({ project, span, index }) {
             </div>
           )}
 
-          <div className="mb-5 flex flex-wrap gap-1.5">
+          <motion.div
+            className="mb-5 flex flex-wrap gap-1.5"
+            variants={{ visible: { transition: { staggerChildren: 0.045 } } }}
+          >
             {project.tags.map((t) => (
-              <Badge
-                key={t}
-                variant="outline"
-                className="rounded-sm border-border bg-transparent font-mono text-[10px] font-normal uppercase tracking-wider text-muted-foreground"
-              >
-                {t}
-              </Badge>
+              <motion.span key={t} variants={chipItem} className="inline-flex">
+                <Badge
+                  variant="outline"
+                  className="rounded-sm border-border bg-transparent font-mono text-[10px] font-normal uppercase tracking-wider text-muted-foreground"
+                >
+                  {t}
+                </Badge>
+              </motion.span>
             ))}
-          </div>
+          </motion.div>
 
           <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4">
             {study && (
               <Link
                 to={`/work/${project.slug}`}
-                viewTransition
                 className="group/cs inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-spot"
               >
                 Case study

@@ -32,7 +32,6 @@ export default function Writing() {
             <motion.article key={p.slug} variants={revealItem}>
               <Link
                 to={`/writing/${p.slug}`}
-                viewTransition
                 className="group flex flex-col gap-2 py-7 transition-colors hover:bg-card sm:px-2"
               >
                 <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-subtle">

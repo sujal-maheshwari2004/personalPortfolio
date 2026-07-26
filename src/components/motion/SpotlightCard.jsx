@@ -80,6 +80,20 @@ export default function SpotlightCard({
         className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
         style={{ background, opacity: hovered ? 1 : 0 }}
       />
+      {/* glare sweep: one pass across the card per hover */}
+      {hovered && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[inherit]"
+        >
+          <motion.div
+            initial={{ x: "-140%" }}
+            animate={{ x: "140%" }}
+            transition={{ duration: 0.85, ease: "easeOut", delay: 0.05 }}
+            className="absolute inset-y-0 left-0 w-[60%] -skew-x-12 bg-gradient-to-r from-transparent via-foreground/[0.05] to-transparent"
+          />
+        </div>
+      )}
       {children}
     </motion.div>
   );
