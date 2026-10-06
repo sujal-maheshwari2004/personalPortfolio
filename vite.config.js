@@ -31,9 +31,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg", "og.png", "robots.txt"],
       workbox: {
-        navigateFallbackDenylist: [/^\/og\.png/, /\.xml$/],
-        // Don't precache the heavy, capability-gated WebGL chunks.
-        globIgnores: ["**/three-*.js", "**/ShaderBackdrop-*.js"],
+        // .txt: robots.txt and llms*.txt must reach agents as text, not the SPA shell.
+        navigateFallbackDenylist: [/^\/og\.png/, /\.xml$/, /\.txt$/],
         maximumFileSizeToCacheInBytes: 900 * 1024,
       },
       manifest: {
@@ -60,8 +59,7 @@ export default defineConfig({
   // (react / react-router / radix / motion) into separate chunks created a
   // cross-chunk circular initialization ("Cannot access 'x' before
   // initialization") that blanked the page in production. Rollup's default
-  // chunking keeps circular-dependent modules together. `three` stays lazy on
-  // its own because ShaderBackdrop is a dynamic import.
+  // chunking keeps circular-dependent modules together.
   build: {
     chunkSizeWarningLimit: 1000,
   },

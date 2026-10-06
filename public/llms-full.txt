@@ -1,0 +1,679 @@
+# Sujal Maheshwari
+
+> Full-Stack AI Developer building production-grade LLM systems, training language models from scratch, and shipping agentic infrastructure.
+
+Portfolio of Sujal Maheshwari, a final-year B.Tech CS (AI & DS) student, currently Artificial Intelligence Intern at BeastLife (Gurugram, Haryana · On-site). The site is a single-page app: fetching its HTML returns an empty shell, so this file and https://sujalmaheshwari.com/llms-full.txt carry the content as plain text.
+
+Contact: sujalmaheshwari07@gmail.com. Résumé: https://drive.google.com/file/d/10RppnxB6hD42rfWfY2UaftwrW6UB-Fq4/view?usp=drive_link
+
+## Experience
+
+### Artificial Intelligence Intern, BeastLife (Apr 2026 – Present)
+Gurugram, Haryana · On-site · Internship
+
+- Implementing AI-driven automation across multiple departments within a fast-growing D2C brand.
+- Designing and deploying workflow automations to improve operational efficiency and scalability.
+- Integrating AI tools to streamline marketing, operations, and internal processes.
+- Identifying opportunities where AI can enhance decision-making and productivity.
+- Contributing to experimentation and deployment of practical AI solutions in real business environments.
+
+### AI Architect, STARTHACK.IO (Sept 2025 – Feb 2026)
+Dehradun · Hybrid · Freelance
+
+- Parallel LangGraph agents for automated code evaluation — latency cut from 7 min to 30 sec.
+- Real-time voice-to-voice interview system using GPT Real-Time APIs with dynamic persona switching.
+- RAG pipeline with repo indexing + AST chunking — retrieval accuracy lifted from 62% to 86%.
+
+### AI Data Scientist Intern, Basal AI (May – Aug 2025)
+Bengaluru · Remote · Remote
+
+- Fine-tuned GPT-4.1 via Azure AI Foundry — content turnaround from 3 days to 15 min at 96% accuracy.
+- Parallelised Shopify scraper across 130K+ records — compile time from 5+ hrs to under 45 min.
+- Teams-integrated agents (Power Automate + Copilot Studio) for analytics and automated reporting.
+- CI/CD pipelines with GitHub Actions for AI inference service deployment.
+
+### LLM Engineer, Patent Work (Apr – Jul 2024)
+Dehradun · App No: 202411035697
+
+- NLP keyword-extraction chatbot using rule-based and statistical filtering on hospitality-domain data.
+- Fine-tuned GPT-2 on proprietary corpora and implemented a RAG pipeline for document-grounded responses.
+
+## Projects
+
+### DriftGuard
+Agentic Infra · Memory Layer
+
+Semantic mistake-memory system for AI agents. Stores causal chains (action → feedback → outcome) in a knowledge graph and warns agents before they repeat past failures — via semantic similarity, not exact matching. Dual interface: MCP server + in-process guard API for LangGraph.
+
+Stack: MCP, FastMCP, NetworkX, sentence-transformers, spaCy, pytest
+GitHub: https://github.com/sujal-maheshwari2004/DriftGuard
+PyPI: https://pypi.org/project/driftguard-ai/, docs: https://drift-guard-ai-docs.vercel.app/
+
+### Sentinel
+MLOps Infra · Observability
+
+MLOps pipeline that sits transparently between Prometheus and Grafana. Scrapes your metrics, trains lightweight time-series models (Linear, ExponentialSmoothing, ARIMA, SGD), and emits predictions back as standard Prometheus metrics — so Grafana can display real and predicted data side by side with zero changes to your stack.
+
+Stack: Prometheus, Grafana, numpy, joblib, httpx, croniter
+GitHub: https://github.com/sujal-maheshwari2004/Sentinel
+PyPI: https://pypi.org/project/sentinel-mlops/, docs: https://sentinel-docs-jet.vercel.app/
+
+### ToolStore
+LLM Infra · MCP Builder
+
+Automatic MCP server builder. Plain-English tool description → semantic search + cross-encoder reranking → clone repo → AST security scan → single runnable MCP server. 100% build accuracy across 32,767 evaluated subsets.
+
+Stack: MCP, ChromaDB, sentence-transformers, AST
+GitHub: https://github.com/sujal-maheshwari2004
+PyPI: https://pypi.org/project/toolstorepy/, docs: https://tool-store-py-docs.vercel.app/
+
+### Librarian Series
+Personal Research · LLM From Scratch
+
+125M param causal LM built end-to-end: custom BPE tokenizer, GPT with RoPE + RMSNorm + SwiGLU, trained on WikiText-103 + TinyStories (6.19 perplexity). LoRA fine-tuned on DailyDialog. Ships with a config-driven SFT framework for task adaptation.
+
+Stack: PyTorch, LoRA, BPE, HuggingFace, SFT
+GitHub: https://github.com/sujal-maheshwari2004
+
+### librarian-press
+LLM Infra · Training Framework
+
+Config-driven framework to pretrain and fine-tune GPT models from a single JSON file. Handles tokenizer training → tokenization → packing → training → eval → export end-to-end. LoRA / BitFit / full fine-tune with completion-only masked loss, restart-safe shard-tracked pipeline, multi-GPU DDP via torchrun, opt-in Prometheus metrics, and Ollama-style export & chat.
+
+Stack: PyTorch, LoRA, DDP, BPE, Prometheus, RoPE
+GitHub: https://github.com/sujal-maheshwari2004/librarian-press
+PyPI: https://pypi.org/project/librarian-press/, docs: https://librarian-press-docs.vercel.app/
+
+### Mafia A2A
+Multi-Agent · A2A Protocol
+
+Mafia (Werewolf) engine with a custom agent-to-agent comm protocol — unicast / multicast / broadcast with dual-layer visibility, where choosing a private channel is itself a visible, suspicion-fuelling move. Pluggable heuristic + LLM agents over one interchangeable interface, plus a FastAPI WebSocket server (Cloud Run) streaming an hourly shared game live.
+
+Stack: FastAPI, WebSocket, LangChain, Pydantic, Docker
+GitHub: https://github.com/sujal-maheshwari2004/mafia-a2a
+live: https://mafia-a2a-frontend-909729949991.asia-south1.run.app/
+
+### Bot Street
+Simulation · HFT Environment
+
+Full algorithmic trading simulator on Apache Kafka (KRaft). Price-time priority order book, circuit breakers, sentiment engine, 15+ quant indicators (RSI, MACD, Bollinger, OFI, VaR, CVaR), and an MCP server so LLM agents can trade live against bots.
+
+Stack: Kafka, FastAPI, MCP, Rich, Docker
+GitHub: https://github.com/sujal-maheshwari2004
+live: https://bot-street-terminal-957519594640.us-central1.run.app/
+
+### Coven
+Agentic Infra · Multi-Agent DAG
+
+Multi-agent DAG pipeline framework. Give it a task in plain English — it spawns specialized agents, builds a dependency graph, executes agents in parallel across topological levels, and compiles a final output. Per-node MCP servers built automatically via ToolStorePy.
+
+Stack: LiteLLM, instructor, NetworkX, ToolStorePy, asyncio, Pydantic
+GitHub: https://github.com/sujal-maheshwari2004/coven
+PyPI: https://pypi.org/project/coven-ai/
+
+### PeakPulse
+Project · AI Product
+
+Customer support intelligence for e-commerce. 3-node LangGraph pipeline — classify → route → resolve — with deterministic escalation and rule-based fallback at <5ms, $0 cost. Bulk endpoint handles 50 concurrent queries via asyncio.gather.
+
+Stack: LangGraph, FastAPI, GPT-4o-mini, React, Zustand
+GitHub: https://github.com/sujal-maheshwari2004
+
+### NewsCheck
+Project · Pipelines
+
+YouTube → yt-dlp audio → Whisper transcription → GPT-4 summary in 5 structured bullets. Magic-link JWT auth, per-user rate limiting, deployed on Azure VM behind FastAPI.
+
+Stack: Whisper, FastAPI, Docker, Azure VM
+GitHub: https://github.com/sujal-maheshwari2004
+
+## Stack
+
+- AI / LLM: LangChain, LangGraph, RAG, Fine-tuning, LoRA, OpenAI API, Whisper, GPT-4o, MCP, FastMCP
+- ML / Data: PyTorch, Scikit-learn, ChromaDB, sentence-transformers, pandas, NetworkX
+- Backend & Web: FastAPI, Flask, Node.js, React, REST APIs, Kafka
+- Cloud & DevOps: Azure AI Foundry, Azure VM, Docker, GitHub Actions, Prometheus
+- Databases: PostgreSQL, MongoDB, Redis, ChromaDB
+
+## Also
+
+- Top performer · Smart India Hackathon 2024
+- Patent #202411035697 · Hospitality Robot NLP
+- Founder & Technical Lead · Graphic Geeks Club
+- Mentored 130+ students via workshops & project guidance
+- Exploring Agentic AI workflows with MCP
+
+## Case studies
+
+### Bot Street
+https://sujalmaheshwari.com/work/bot-street
+Creator · 2025 · Live
+
+A full algorithmic-trading simulator on Kafka — price-time-priority order book, circuit breakers, 15+ quant indicators, and an MCP server so LLM agents can trade live against bots.
+
+## The problem
+
+I wanted a realistic venue to test trading agents — not a toy loop, but something with a
+real matching engine, market microstructure, and the failure modes (halts, thin books,
+sentiment shocks) that break naive strategies.
+
+## The build
+
+A complete exchange on **Apache Kafka (KRaft)**: a price-time-priority order book, circuit
+breakers, a sentiment engine, and 15+ quant indicators (RSI, MACD, Bollinger, OFI, VaR,
+CVaR).
+
+Pipeline: Orders → Matching engine → Market data → Indicators → Agents (Event-driven flow over Kafka topics)
+
+The unlock is an **MCP server** on top: LLM agents connect and trade *live* against the
+rule-based bots, through the same interface a human terminal uses.
+
+```python
+# an agent places an order through the MCP tool surface
+place_order(side="buy", symbol="ACME", qty=100, type="limit", price=42.10)
+book = get_order_book("ACME")          # price-time priority, live
+risk = portfolio_risk()                # VaR / CVaR, updated each tick
+```
+
+## Why Kafka
+
+Matching, market-data fan-out, and indicator computation are naturally event-driven. Kafka
+topics give durable, replayable streams — so a run is reproducible and every component
+scales independently of the others.
+
+## Impact
+
+Deployed and runnable as a live terminal. It turns "is this agent any good at trading?" into
+an experiment you can actually run, against a venue that behaves like a real one.
+
+---
+
+### DriftGuard
+https://sujalmaheshwari.com/work/driftguard
+Creator · 2025 · Live · PyPI
+
+A semantic mistake-memory for AI agents — it remembers what went wrong and warns before the agent repeats it.
+
+## The problem
+
+Agents are amnesiac. They make a mistake, get corrected, and then — three runs later — make
+the *same* mistake again, because nothing carries the lesson forward. Logs aren't memory;
+they're a graveyard you have to dig through manually.
+
+## The approach
+
+DriftGuard stores **causal chains** — `action → feedback → outcome` — in a knowledge graph,
+and checks new actions against past failures using **semantic similarity**, not exact string
+matching. So "delete the prod table" matches a past "dropped the production database"
+warning even though the words differ.
+
+Pipeline: Action → Embed → Graph match → Warn → Record outcome (The guard loop around every agent action)
+
+It ships with two interfaces from one core: an **MCP server** (any MCP client gets memory
+for free) and an **in-process guard API** for LangGraph.
+
+```python
+guard = DriftGuard()
+
+# before acting, ask if this looks like a past mistake
+risk = guard.check(action="drop the users table to reset state")
+if risk.similar_failures:
+    print(risk.warning)   # "You did this on 2025-08-01 — it wiped staging data."
+
+# after acting, record what happened so future runs learn
+guard.record(action=..., feedback=..., outcome="failure")
+```
+
+## Why a graph
+
+A flat vector store finds *similar* actions, but a graph captures *consequence* — which
+action led to which outcome under which feedback. Traversing the graph lets DriftGuard
+surface not just "this looks risky" but "here's the chain of what happened last time."
+
+## Impact
+
+Packaged and published to PyPI as `driftguard-ai` with full docs. The dual MCP + in-process
+design means it drops into an existing agent stack without a rewrite — memory as a
+middleware, not a framework.
+
+---
+
+### Librarian Series
+https://sujalmaheshwari.com/work/librarian
+Creator · 2025 · Live · HuggingFace
+
+A 125M-parameter language model built end to end — custom tokenizer, modern GPT, a resumable data pipeline, and a config-driven SFT framework.
+
+## The problem
+
+Everyone fine-tunes; far fewer build the base model. I wanted to understand the entire
+stack — tokenizer to checkpoint — so I trained **Librarian** from a blank file.
+
+## Architecture
+
+Modern-GPT, every choice earning its place: **RoPE** positions (no learned table, and it
+extrapolates), **RMSNorm** (cheaper, just as stable), **SwiGLU** MLP, and **weight tying**
+between embedding and LM head.
+
+```python
+class TransformerBlock(nn.Module):
+    def forward(self, x):
+        x = x + self.attn(self.attn_norm(x))   # RoPE in attention
+        x = x + self.mlp(self.mlp_norm(x))     # SwiGLU
+        return x
+```
+
+## The pipeline is the real project
+
+Pipeline: Ingest → Train tokenizer → Tokenize → Pack → Train → Eval (Every stage shard-tracked and restart-safe)
+
+The model converges; a pipeline that loses six hours to a flaky disk does not forgive you.
+So every stage is **shard-tracked with atomic, restart-safe manifests** — a crash at hour 6
+resumes at hour 6. Tokens pack into fixed-length sequences with carry-over across shard
+boundaries so nothing is wasted. The whole run is described by a single JSON config.
+
+## Impact
+
+- **6.19 perplexity** on WikiText-103 + TinyStories at 92k steps.
+- LoRA-tuned on DailyDialog into a serviceable instruct model.
+- A config-driven SFT framework (`librarian-press`, on PyPI) so the same rig adapts to new tasks.
+- Base + instruct checkpoints published on HuggingFace.
+
+---
+
+### Mafia A2A
+https://sujalmaheshwari.com/work/mafia-a2a
+Creator · 2026 · Live
+
+A Mafia engine with a custom agent-to-agent protocol where choosing a private channel is itself a visible, suspicious move — plus a live WebSocket spectator server.
+
+## The problem
+
+Most multi-agent demos dump text into one shared log. Real social deduction isn't like that —
+at a Mafia table you choose *who hears you*, and choosing to whisper is information everyone
+else can see.
+
+## The protocol
+
+Three cast types — `broadcast`, `multicast` (huddle), `unicast` (whisper) — and a
+**dual-layer visibility** model. There's an omniscient spectator log, but each agent's feed
+holds **Sightings**: full content if they were a party, otherwise just the message's *shape*.
+
+```python
+for name in present:
+    party = {sender, *recipients}
+    feed_for(name).append(Sighting(
+        sender=sender, cast=cast, to=recipients,
+        content=content if name in party else None,  # shape only
+    ))
+```
+
+That single `if name in party` line is the whole game: a private channel is a visible,
+suspicion-fuelling act — exactly like leaning in to whisper.
+
+Pipeline: Night (mafia awake) → Discussion → Vote → Resolve → Repeat (Capability mirrors presence each phase)
+
+## Pluggable minds, one interface
+
+The bus is agent-agnostic — it knows nothing about roles. Rule-based and **LLM-backed**
+agents implement the same interface, so they're interchangeable and can play each other. The
+emergent behaviour (coordinated kills, fake claims, pressure on the quiet player) comes from
+the visibility rules, not from hardcoding.
+
+## Impact
+
+A FastAPI **WebSocket server** streams a shared game live; spectators tune in mid-round and
+are caught up instantly. Structured `GameEvent`s (not pre-baked text) let any frontend decide
+how to narrate — deployed on Cloud Run with a live frontend.
+
+---
+
+### ToolStore
+https://sujalmaheshwari.com/work/toolstore
+Creator · 2025 · Live · PyPI
+
+One plain-English sentence in, one runnable MCP server out — via retrieval, reranking, an AST security scan, and codegen.
+
+## The problem
+
+LLM agents are only as capable as their tools, and hand-wiring an MCP server for every new
+capability is slow, repetitive work. I wanted to collapse "I need a tool that does X" into a
+single runnable server — safely.
+
+## The approach
+
+Pipeline: Describe → Retrieve → Rerank → Clone + AST scan → Generate (Plain English to a runnable MCP server)
+
+The interesting parts are the two-stage retrieval and the safety gate:
+
+```python
+shortlist = vector_store.search(query, k=25)    # cheap bi-encoder recall
+ranked = cross_encoder.rank(query, shortlist)   # precise cross-encoder sort
+candidate = ranked[0]
+
+if ast_scan(candidate.repo).is_safe:            # static check before trust
+    emit_mcp_server(candidate)
+```
+
+A bi-encoder embeds query and document separately — fast, but blunt. A **cross-encoder**
+reads them together and catches relevance a cosine score misses. Retrieval gets a cheap
+shortlist; the cross-encoder sorts it for precision.
+
+## The part people skip
+
+Cloning arbitrary repos and running them is how you get owned. ToolStore runs an **AST
+security scan** over the parsed syntax tree to flag dangerous calls *before* anything
+executes — static analysis, no sandbox escape to worry about.
+
+## Impact
+
+100% build accuracy across **32,767 evaluated subsets**. Published to PyPI as `toolstorepy`
+with docs, and used as the per-node tool builder inside my multi-agent framework, Coven.
+
+## Writing
+
+### A multi-agent framework where the graph builds itself
+https://sujalmaheshwari.com/writing/a-multi-agent-dag-framework · 2026-05-22
+
+Most multi-agent setups make *you* draw the graph: which agent feeds which. **Coven** infers it.
+You hand it a task in English; it figures out the agents, the dependencies, and the order.
+
+```python
+coven = Coven(model="gpt-4o")
+dag = await coven.run("Produce a go-to-market strategy for a B2B SaaS product")
+print(coven.to_text(dag))
+```
+
+## Five stages, each its own agent
+
+```
+Decomposer → Graph Builder → Sorter → Executor → Compiler
+```
+
+1. **Decomposer** breaks the task into focused agent nodes and the artifacts they read/write.
+2. **Graph Builder** validates the wiring, formalizes edges, and flags artifacts that need merging.
+3. **Sorter** does a pure topological sort into parallel execution levels (networkx, no LLM).
+4. **Executor** runs each level concurrently.
+5. **Compiler** assembles every artifact into one titled, sectioned result.
+
+## Artifacts are the edges
+
+There's no explicit edge list to maintain. An artifact declares its **contributors** (agents that
+write it) and **users** (agents that read it) — and that *is* the graph. The decomposer reasons
+about data flow ("market analysis" feeds "strategy"), and the structure falls out of it.
+
+When two agents contribute to the same artifact, Coven auto-injects a **Synthesizer** node between
+them and the downstream consumers — it merges the partial outputs, resolves conflicts, and attaches
+QC notes, without the decomposer ever needing to know that will happen.
+
+## Parallelism is free once you have levels
+
+Each topological level is a set of nodes with no dependency on each other, so they run together:
+
+```python
+tasks = [self._runner.run(node=dag.nodes[nid], store=store, nodes=dag.nodes)
+         for nid in level]
+updated = await asyncio.gather(*tasks)
+```
+
+Ten agents across three dependency levels make three sequential round trips, not ten. Structured
+outputs come back as validated Pydantic objects via `instructor` + LiteLLM, so any provider works
+and a malformed response never silently corrupts the next stage.
+
+## Real tools, built per node
+
+When the decomposer decides an agent needs an external capability, it describes it in plain English.
+Before that agent runs, Coven calls [ToolStorePy](/writing/building-an-mcp-autobuilder) to build a
+dedicated MCP server for it — each node in its own isolated workspace and port, so parallel builds
+in the same level never collide. The agents don't simulate tool use; they get real ones.
+
+## Takeaway
+
+The win isn't "many agents" — it's letting the dependency graph emerge from how work actually flows,
+then getting parallelism, conflict resolution, and tooling as consequences of that structure rather
+than things you hand-wire.
+
+---
+
+### Predictive observability — drift-triggered retraining between Prometheus and Grafana
+https://sujalmaheshwari.com/writing/predictive-observability-prometheus-grafana · 2026-04-18
+
+Most "predictive monitoring" wants you to adopt a new platform. **Sentinel** doesn't: it sits
+transparently between the tools you already run.
+
+```
+Prometheus → Sentinel → /metrics → Grafana
+```
+
+It scrapes Prometheus, trains a small model per watched metric, and exposes the forecasts on its
+own `/metrics` endpoint in standard exposition format. Grafana scrapes *that* the same way it
+scrapes Prometheus — add it as a second datasource and the predicted line lands on the same panel
+as the real one. No plugins, no code changes on either side.
+
+## Three parts
+
+- **Ingestor** — pulls each metric on an interval into a sliding-window buffer. Once the buffer fills the lookback window, cold-start training fires automatically.
+- **Pipeline** — one model per metric. After cold start it watches prediction drift and retrains when needed. Every model is versioned, persisted, and rollback-able.
+- **Emitter** — serves `{metric}_sentinel_predicted` gauges, each labelled with its horizon, the model version that produced it, and the step index.
+
+Models are interchangeable behind one interface (`fit`, `partial_fit`, `predict`, `save`,
+`load`): linear trend, Holt's exponential smoothing, an ARIMA implemented with no external
+dependencies, and an SGD regressor that's the most finetune-friendly of the pack.
+
+## The interesting part: drift
+
+A forecast is only useful while the world still looks like its training data. Sentinel keeps a
+rolling window of `|predicted − actual|` per metric and classifies the mean against two thresholds:
+
+```python
+if mae >= self.retrain_threshold:
+    severity = DriftSeverity.HIGH    # full retrain from scratch
+elif mae >= self.finetune_threshold:
+    severity = DriftSeverity.LOW     # cheap partial_fit on recent data
+else:
+    severity = DriftSeverity.NONE    # keep serving the current model
+```
+
+Low drift triggers a `partial_fit`; high drift a full retrain; a cron schedule retrains anyway so
+even stable metrics stay fresh. Crucially, **training runs on a background thread** — predictions
+keep serving the old model until the new one is validated and atomically swapped in. The emitter
+closes the loop: when a predicted timestamp passes, it fetches the actual value and feeds the
+residual back to the drift monitor.
+
+## Why versioning matters here
+
+Every trained model is written to disk with its metadata, so a restart restores the last active
+model instead of cold-starting from zero. And because each version is retained (up to a cap), a
+bad retrain is one `rollback()` away from the previous good one — the same instinct you'd want from
+any deploy, applied to models.
+
+## Takeaway
+
+The forecasting is the easy half. The half that makes it *observability* infrastructure is the
+operational scaffolding around it: serve through retraining, detect your own staleness, and keep
+a way back when a model goes wrong.
+
+---
+
+### Training a 125M-parameter language model from scratch
+https://sujalmaheshwari.com/writing/training-a-125m-language-model-from-scratch · 2026-03-12
+
+Everyone fine-tunes. Far fewer people build the base model. I wanted to understand the whole
+stack end to end, so I built **librarian-press** — a config-driven framework that takes you from
+a folder of clean text to a trained, chattable GPT — and trained **Librarian** with it.
+
+The entire run is one JSON file. The top-level `mode` is `pretrain`, `sft`, or `both`; the
+pipeline does the rest.
+
+## The architecture
+
+Modern-GPT, nothing exotic, but every choice earns its place:
+
+- **RoPE** for positional information — no learned position table; applied to q and k by rotating feature pairs, and it extrapolates.
+- **RMSNorm** instead of LayerNorm — cheaper, and just as stable in practice.
+- **SwiGLU** MLP — `down(silu(gate(x)) * up(x))`; the gating consistently beat plain GELU.
+- **Weight tying** between the input embedding and the LM head — free parameters back.
+
+```python
+class TransformerBlock(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.attn_norm = RMSNorm(cfg.dim)
+        self.attn = SelfAttention(cfg)   # RoPE applied to q, k
+        self.mlp_norm = RMSNorm(cfg.dim)
+        self.mlp = MLP(cfg)              # SwiGLU
+
+    def forward(self, x):
+        x = x + self.attn(self.attn_norm(x))
+        x = x + self.mlp(self.mlp_norm(x))
+        return x
+```
+
+## Data is the actual project
+
+The model converges; a pipeline that loses six hours to a flaky disk does not forgive you. So
+every stage — ingest → train tokenizer → tokenize → pack → train → eval — is **shard-tracked
+and restart-safe**. Each shard moves through `pending → processing → verified → done` in a JSON
+manifest written to a `.tmp` and `os.replace`d into place, so it's never half-written. A stage
+is "done" only when every shard is; re-running resumes instead of recomputing.
+
+Packing is where tokens quietly get wasted. The packer streams tokenized shards and carries the
+partial sequence across shard boundaries, so nothing falls off the end:
+
+```python
+def feed(self, tokens):
+    combined = np.concatenate([self._carry, tokens])
+    n = len(combined) // self.seq_len
+    if n:
+        self._writer.write(combined[: n * self.seq_len].tobytes())
+    self._carry = combined[n * self.seq_len:]   # remainder rolls into the next shard
+```
+
+## The numbers
+
+The base model reached **6.19 perplexity** at 92k steps on WikiText-103 + TinyStories. A LoRA
+pass on DailyDialog turned it into a serviceable chat model. Training data-parallelizes across
+GPUs with `torchrun` (DDP), a finished run exports into a portable, Ollama-style folder you can
+chat with, and an opt-in `/metrics` endpoint streams loss and throughput straight into Grafana —
+with no `prometheus_client` dependency.
+
+## What I'd tell past me
+
+Spend your time on the data pipeline and the resume logic, not the model file. The architecture
+is a solved problem; a pipeline that survives a crash at hour six is what actually ships a model.
+
+---
+
+### Designing an agent-to-agent protocol for social deduction
+https://sujalmaheshwari.com/writing/designing-an-agent-to-agent-protocol · 2026-02-02
+
+Most multi-agent demos let agents emit text into one shared log. Real social deduction doesn't
+work like that. At a Mafia table you choose, every time you speak, *who hears you* — and choosing
+to whisper is itself information everyone else can see.
+
+So I built an **agent-to-agent (A2A) protocol** around that idea, completely decoupled from the
+game: the bus knows nothing about roles, factions, or who — human or AI — is behind a seat.
+
+## Three cast types
+
+Every message picks an audience:
+
+- `broadcast` — address the whole room
+- `multicast` — pull two or more people into a side huddle
+- `unicast` — whisper to exactly one person
+
+## Dual-layer visibility
+
+The trick is what *others* perceive. There's an omniscient spectator log with full content, but
+each agent's personal feed holds **Sightings** — full content if they were a party to the message,
+otherwise just its *shape*: who spoke, what kind of cast, to whom.
+
+```python
+party = {sender, *recipients}
+for name in present:
+    feed_for(name).append(Sighting(
+        seq=seq,
+        sender=sender,
+        cast=request.cast,
+        to=recipients,
+        content=request.content if name in party else None,  # shape only
+    ))
+```
+
+That single `if name in party` line is the whole game: choosing a private channel is a
+**visible, suspicion-fuelling move**, exactly like being noticed leaning in to whisper.
+
+Pacing is just one global, monotonically increasing sequence number stamped at submission time —
+that's the entire "queue". Ordering only matters where two messages land in the same inbox;
+everywhere else it costs nothing.
+
+## Capability mirrors presence
+
+At night only the Mafia are "awake" and able to send or perceive anything. During the day everyone
+still at the table can broadcast, huddle, or whisper. The bus validates presence and recipients and
+raises `ProtocolError` on anything illegal — so a hallucinated name from an LLM agent can never
+produce a valid message.
+
+## Pluggable minds, one interface
+
+Every seat implements the same `Agent` interface (`choose_night_target`, `choose_vote`,
+`discussion_turn`) over a read-only view of what it personally knows. A rule-based `HeuristicAgent`
+and a LangChain-backed `LLMAgent` are fully interchangeable — `--brain mixed` seats half of each so
+you can compare them in one game. The interesting behaviour (coordinated kills, fake claims,
+pressure on the quiet player) emerges from the visibility rules, not from hardcoding.
+
+## Streaming it live
+
+The simulation never prints; it *yields* structured `GameEvent`s, so the same game drives a console
+spectator, a test, or a FastAPI WebSocket. A fresh table of ten LLM agents sits down every hour on
+the hour; connect any time and a first `status` frame tells you whether you're getting a live game,
+a replay of the last one, or a countdown — then frames flow in the exact order the game produced
+them. Because LLM calls block, the game runs on a worker thread and bridges events onto the event
+loop, so a slow model can never stall a viewer's socket.
+
+---
+
+### Turning plain English into a runnable MCP server
+https://sujalmaheshwari.com/writing/building-an-mcp-autobuilder · 2026-01-08
+
+LLM agents are only as useful as the tools you give them, and wiring up an MCP server by hand for
+every new capability is tedious, repetitive work. **ToolStorePy** collapses that to a sentence in,
+a runnable server out.
+
+## The pipeline
+
+Given a `queries.json` of plain-English tool descriptions:
+
+1. **Retrieve** — embed each request (`all-MiniLM-L6-v2`) and semantic-search a curated tool index in ChromaDB.
+2. **Rerank** — a cross-encoder (`ms-marco-MiniLM-L-6-v2`) reorders the shortlist by true relevance.
+3. **Clone** — pull the winning repo through a local bare-repo cache (`~/.repo_cache`), so re-builds skip the network.
+4. **Scan** — run a static **AST security scan** over every repo before trusting a line of it.
+5. **Merge & extract** — merge any `.env.example` files, then pull out `@tool` functions via AST.
+6. **Generate** — emit one unified, runnable MCP server (`streamable-http`).
+
+## Why reranking earns its keep
+
+A bi-encoder embeds query and document *separately* — fast, but blunt. A cross-encoder reads them
+*together*, so it catches relevance a cosine score misses. Retrieval gets a cheap, recall-oriented
+shortlist; the cross-encoder sorts it for precision. The standard two-stage pattern:
+
+```python
+docs = collection.query(query_embeddings=[emb], n_results=top_k)["documents"][0]
+ranked = reranker.rank_top_k(query, docs, k=1)   # cross-encoder reads (query, doc) jointly
+best = ranked[0]
+```
+
+## The part people skip: safety
+
+Cloning arbitrary repos and running them is how you get owned. Before anything executes,
+ToolStorePy walks each parsed syntax tree and flags dangerous calls — `eval`/`exec`, `os.system`,
+`subprocess(..., shell=True)`, `pickle.loads`, `yaml.load` without a `Loader` — as **HIGH**, with
+MEDIUM/LOW tiers below. It's static analysis, so there's no sandbox to escape; a HIGH finding
+pauses the build for a decision (or, with `--llm-scan`, an LLM makes the include/skip call
+autonomously). Across **32,767 evaluated subsets** the builder hit **100% build accuracy**.
+
+## Takeaway
+
+"Generate code with an LLM" is the easy 80%. The valuable 20% is retrieval that's actually precise
+and a safety gate you'd trust pointed at the open internet — which is exactly why ToolStorePy
+became the per-node tool builder inside my multi-agent framework, Coven.

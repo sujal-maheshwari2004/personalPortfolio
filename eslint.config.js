@@ -4,7 +4,18 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default [
-  { ignores: ["dist", "dev-dist", "public"] },
+  // Hairline kernel + figures run verbatim (validated by the hairline-create skill).
+  {
+    ignores: [
+      "dist",
+      "dev-dist",
+      "public",
+      ".agents",
+      ".claude",
+      "src/lib/hairline/kernel.js",
+      "src/figures",
+    ],
+  },
   {
     files: ["**/*.{js,jsx}"],
     languageOptions: {

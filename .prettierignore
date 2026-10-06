@@ -4,3 +4,6 @@ public/*.png
 public/*.svg
 public/*.xml
 node_modules
+src/lib/hairline/kernel.js
+src/figures
+public/*.txt

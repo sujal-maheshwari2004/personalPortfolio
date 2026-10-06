@@ -26,3 +26,8 @@ dev-dist
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent tooling
+.agents/
+.claude/
+skills-lock.json

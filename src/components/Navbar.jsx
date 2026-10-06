@@ -81,7 +81,7 @@ export default function Navbar() {
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <span className="mr-1.5 text-spot/70">{l.n}</span>
+              <span className="mr-1.5 text-subtle">{l.n}</span>
               {l.name}
               {onHome && active === l.id && (
                 <motion.span
@@ -96,7 +96,7 @@ export default function Navbar() {
             to="/writing"
             className="py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
           >
-            <span className="mr-1.5 text-spot/70">W</span>
+            <span className="mr-1.5 text-subtle">W</span>
             Writing
           </Link>
         </nav>
@@ -147,7 +147,7 @@ export default function Navbar() {
                       onClick={() => goToSection(navigate, pathname, l.id)}
                       className="flex items-center gap-3 border-b border-border py-3.5 text-left font-mono text-[13px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
                     >
-                      <span className="text-spot/70">{l.n}</span>
+                      <span className="text-subtle">{l.n}</span>
                       {l.name}
                     </button>
                   </SheetClose>
@@ -157,7 +157,7 @@ export default function Navbar() {
                     to="/writing"
                     className="flex items-center gap-3 py-3.5 font-mono text-[13px] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <span className="text-spot/70">W</span>
+                    <span className="text-subtle">W</span>
                     Writing
                   </Link>
                 </SheetClose>

@@ -25,7 +25,7 @@ export default function SectionHeader({ number, label, title }) {
     return (
       <div className="mb-12">
         <div className="mb-6 flex items-center gap-4">
-          <span className="font-mono text-xs text-spot">({number})</span>
+          <span className="font-mono text-xs text-subtle">({number})</span>
           <span className="h-px flex-1 bg-border" />
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             {label}
@@ -47,7 +47,7 @@ export default function SectionHeader({ number, label, title }) {
         viewport={{ once: true, amount: 0.5, margin: "-40px" }}
       >
         <div className="mb-6 flex items-center gap-4">
-          <motion.span variants={fadeUp} className="font-mono text-xs text-spot">
+          <motion.span variants={fadeUp} className="font-mono text-xs text-subtle">
             ({number})
           </motion.span>
           <motion.span

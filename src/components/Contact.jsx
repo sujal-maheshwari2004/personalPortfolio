@@ -55,7 +55,7 @@ export default function Contact() {
       <div className="mx-auto max-w-[1100px]">
         <Reveal>
           <div className="mb-6 flex items-center gap-4">
-            <span className="font-mono text-xs text-spot">(04)</span>
+            <span className="font-mono text-xs text-subtle">(04)</span>
             <span className="h-px flex-1 bg-border" />
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               Let's connect

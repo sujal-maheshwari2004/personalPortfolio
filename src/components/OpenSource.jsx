@@ -60,7 +60,7 @@ export default function OpenSource() {
   if (state === "error" && !data) return null;
 
   return (
-    <section id="opensource" className="relative z-10 px-6 py-28">
+    <section id="opensource" className="relative z-10 px-6 pb-28 pt-14">
       <div className="mx-auto max-w-[1100px]">
         <SectionHeader number="OS" label="Public by default" title="Open Source" />
 
@@ -83,7 +83,7 @@ export default function OpenSource() {
                   href={r.html_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex flex-col gap-2 rounded-lg border border-border bg-card p-5 transition-colors hover:border-spot/50"
+                  className="group flex flex-col gap-2 border-t border-border pb-6 pt-5 transition-colors hover:border-foreground/40"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[13px] text-foreground transition-colors group-hover:text-spot">
@@ -134,7 +134,7 @@ function Stat({ value, label }) {
     <div>
       <div className="font-serif text-[40px] font-normal leading-none text-foreground">
         {value}
-        <span className="text-spot">+</span>
+        <span className="text-subtle">+</span>
       </div>
       <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
         {label}

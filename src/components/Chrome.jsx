@@ -1,6 +1,5 @@
 /**
  * Page chrome shared across the whole site:
- *  - Grain: a fixed film-grain overlay for paper/print texture.
  *  - PageFrame: two faint vertical hairlines framing the content column
  *    (the "ledger" / printed-page feel), drawn behind everything.
  *  - ScrollReadout: instrument-style scroll percentage in the bottom-left.
@@ -22,15 +21,6 @@ export function ScrollReadout() {
     >
       SCROLL {String(pct).padStart(3, "0")}%
     </div>
-  );
-}
-
-export function Grain() {
-  return (
-    <div
-      aria-hidden
-      className="bg-grain pointer-events-none fixed inset-0 z-[200] opacity-[0.04] mix-blend-multiply print:hidden dark:opacity-[0.06] dark:mix-blend-soft-light"
-    />
   );
 }
 

@@ -1,6 +1,7 @@
 import { testimonials } from "../data";
 import SectionHeader from "@/components/SectionHeader";
 import Reveal from "@/components/motion/Reveal";
+import Figure from "@/components/Figure";
 
 const facts = [
   ["Based in", "Gurugram / Dehradun, India"],
@@ -15,29 +16,17 @@ export default function About() {
       <div className="mx-auto max-w-[1100px]">
         <SectionHeader number="A" label="Who's writing" title="About" />
 
-        <div className="grid gap-10 md:grid-cols-[300px_1fr]">
-          {/* portrait — drop a real photo at src/assets/portrait.jpg and import it here */}
+        <div className="grid gap-10 md:grid-cols-[340px_1fr] md:items-start">
           <Reveal>
-            <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-card">
-              <div className="bg-grain absolute inset-0 opacity-[0.06]" />
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="font-serif text-[120px] italic leading-none text-foreground/90">
-                  SM
-                </span>
-              </div>
-              <span className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.12em] text-subtle">
-                Sujal Maheshwari
-              </span>
-              <span className="absolute right-3 top-3 size-2 rounded-full bg-spot" />
-            </div>
+            <Figure name="keycaps" label="fig. 02 — tools" />
           </Reveal>
 
           <div>
             <Reveal>
               <p className="font-serif text-[clamp(22px,2.8vw,30px)] leading-[1.3] text-foreground">
                 I&apos;m a final-year CS (AI &amp; DS) student who likes the parts of AI most people
-                skip — the <span className="italic text-spot">data pipelines</span>, the resume
-                logic, the safety gates — because that&apos;s where production lives.
+                skip — the <span className="italic">data pipelines</span>, the resume logic, the
+                safety gates — because that&apos;s where production lives.
               </p>
             </Reveal>
             <Reveal delay={0.05}>
@@ -53,7 +42,7 @@ export default function About() {
             <Reveal delay={0.1}>
               <dl className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
                 {facts.map(([k, v]) => (
-                  <div key={k} className="bg-card px-4 py-3">
+                  <div key={k} className="bg-background px-4 py-3">
                     <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-subtle">
                       {k}
                     </dt>

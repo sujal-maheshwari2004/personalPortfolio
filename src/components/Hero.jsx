@@ -1,31 +1,13 @@
-import { useRef, useState, useEffect, lazy, Suspense } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { links, stats } from "../data";
 import { Button } from "@/components/ui/button";
 import { RevealGroup, revealItem } from "@/components/motion/Reveal";
 import NumberTicker from "@/components/motion/NumberTicker";
-import Aurora from "@/components/motion/Aurora";
-import Scramble from "@/components/motion/Scramble";
 import SplitText from "@/components/motion/SplitText";
-import ScrollMorph from "@/components/motion/ScrollMorph";
 import Magnetic from "@/components/motion/Magnetic";
-import Stamp from "@/components/Stamp";
-import ErrorBoundary from "@/components/ErrorBoundary";
-
-const ShaderBackdrop = lazy(() => import("@/components/motion/ShaderBackdrop"));
-
-function supportsWebGL() {
-  try {
-    const c = document.createElement("canvas");
-    return !!(
-      window.WebGLRenderingContext &&
-      (c.getContext("webgl") || c.getContext("experimental-webgl"))
-    );
-  } catch {
-    return false;
-  }
-}
+import Figure from "@/components/Figure";
 
 const secondaryLinks = [
   { label: "Resume", href: links.resume },
@@ -41,98 +23,91 @@ export default function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.7], [0, 60]);
 
-  // Upgrade to the WebGL shader only on capable, non-reduced-motion desktops.
-  const [useShader, setUseShader] = useState(false);
-  useEffect(() => {
-    if (reduce) return;
-    if (window.matchMedia("(min-width: 768px)").matches && supportsWebGL()) setUseShader(true);
-  }, [reduce]);
-
   return (
     <section
       ref={ref}
       id="home"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-24 pt-32"
     >
-      {useShader ? (
-        <ErrorBoundary fallback={<Aurora />}>
-          <Suspense fallback={<Aurora />}>
-            <ShaderBackdrop className="absolute inset-0" />
-          </Suspense>
-        </ErrorBoundary>
-      ) : (
-        <Aurora />
-      )}
-
-      <ScrollMorph progress={scrollYProgress} />
-
-      <Stamp className="absolute right-[max(2rem,calc((100vw-1100px)/2))] top-32 z-10 hidden lg:block" />
-
       <motion.div
         style={reduce ? undefined : { opacity, y }}
         className="relative z-10 mx-auto w-full max-w-[1100px]"
       >
         <RevealGroup stagger={0.1} amount={0.1}>
-          {/* kicker */}
-          <motion.div
-            variants={revealItem}
-            className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
-          >
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-spot opacity-75" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-spot" />
-            </span>
-            <Scramble text="Open to opportunities — 2026" />
-          </motion.div>
-
-          {/* name: anime.js letter cascade owns this entrance */}
-          <h1 className="mt-6 font-serif text-[clamp(64px,12vw,150px)] font-normal leading-[0.86] tracking-[-0.02em] text-foreground">
-            <SplitText text="Sujal" />
-            <br />
-            <SplitText text="Maheshwari" className="italic" delay={140} />
-          </h1>
-
-          {/* role + statement */}
-          <motion.p
-            variants={revealItem}
-            className="mt-7 max-w-[640px] font-serif text-[clamp(22px,3vw,32px)] leading-[1.25] text-foreground"
-          >
-            Full-Stack <span className="italic text-spot">AI</span> Developer — I build
-            production-grade LLM systems, train language models from scratch, and ship agentic
-            infrastructure.
-          </motion.p>
-
-          <motion.p
-            variants={revealItem}
-            className="mt-5 max-w-[520px] text-[15px] font-light leading-[1.7] text-muted-foreground"
-          >
-            Final-year CS (AI &amp; DS) student turning hard engineering problems into things that
-            actually run in production.
-          </motion.p>
-
-          {/* actions */}
-          <motion.div variants={revealItem} className="mt-9 flex flex-wrap items-center gap-2.5">
-            <Magnetic>
-              <Button asChild className="group rounded-md px-5">
-                <a href={links.portfolio} target="_blank" rel="noreferrer">
-                  Portfolio
-                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </Button>
-            </Magnetic>
-            {secondaryLinks.map((l) => (
-              <Button
-                key={l.label}
-                asChild
-                variant="outline"
-                className="rounded-md font-mono text-[13px] uppercase tracking-wider transition-transform hover:-translate-y-0.5"
+          <div className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              {/* kicker */}
+              <motion.div
+                variants={revealItem}
+                className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
               >
-                <a href={l.href} target="_blank" rel="noreferrer">
-                  {l.label}
-                </a>
-              </Button>
-            ))}
-          </motion.div>
+                <span className="relative flex size-1.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-spot opacity-75" />
+                  <span className="relative inline-flex size-1.5 rounded-full bg-spot" />
+                </span>
+                Open to opportunities — 2026
+              </motion.div>
+
+              {/* name: anime.js letter cascade owns this entrance */}
+              <h1 className="mt-6 font-serif text-[clamp(60px,9.5vw,124px)] font-normal leading-[0.86] tracking-[-0.02em] text-foreground">
+                <SplitText text="Sujal" />
+                <br />
+                <SplitText text="Maheshwari" className="italic" delay={140} />
+              </h1>
+
+              {/* role + statement */}
+              <motion.p
+                variants={revealItem}
+                className="mt-7 max-w-[640px] font-serif text-[clamp(22px,3vw,32px)] leading-[1.25] text-foreground"
+              >
+                Full-Stack <span className="italic">AI</span> Developer — I build production-grade
+                LLM systems, train language models from scratch, and ship agentic infrastructure.
+              </motion.p>
+
+              <motion.p
+                variants={revealItem}
+                className="mt-5 max-w-[520px] text-[15px] font-light leading-[1.7] text-muted-foreground"
+              >
+                Final-year CS (AI &amp; DS) student turning hard engineering problems into things
+                that actually run in production.
+              </motion.p>
+
+              {/* actions */}
+              <motion.div
+                variants={revealItem}
+                className="mt-9 flex flex-wrap items-center gap-2.5"
+              >
+                <Magnetic>
+                  <Button asChild className="group rounded-md px-5">
+                    <a href={links.portfolio} target="_blank" rel="noreferrer">
+                      Portfolio
+                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </Button>
+                </Magnetic>
+                {secondaryLinks.map((l) => (
+                  <Button
+                    key={l.label}
+                    asChild
+                    variant="outline"
+                    className="rounded-md font-mono text-[13px] uppercase tracking-wider transition-transform hover:-translate-y-0.5"
+                  >
+                    <a href={l.href} target="_blank" rel="noreferrer">
+                      {l.label}
+                    </a>
+                  </Button>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* the figure: a card catalogue that answers the pointer */}
+            <motion.div
+              variants={revealItem}
+              className="mx-auto w-full max-w-[420px] lg:col-span-5 lg:max-w-none"
+            >
+              <Figure name="catalogue" label="fig. 01 — index" />
+            </motion.div>
+          </div>
 
           {/* ledger stats */}
           <motion.div
@@ -148,7 +123,7 @@ export default function Hero() {
               >
                 <div className="font-serif text-[40px] font-normal leading-none text-foreground">
                   <NumberTicker value={Number(s.value)} />
-                  <span className="text-spot">{s.unit}</span>
+                  <span className="text-subtle">{s.unit}</span>
                 </div>
                 <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                   {s.label}
