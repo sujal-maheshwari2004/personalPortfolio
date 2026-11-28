@@ -4,7 +4,7 @@
 
 Portfolio of Sujal Maheshwari, a final-year B.Tech CS (AI & DS) student, currently AI Engineer at GIVA (Bengaluru). The site is a single-page app: fetching its HTML returns an empty shell, so this file and https://sujalmaheshwari.com/llms-full.txt carry the content as plain text.
 
-Contact: sujalmaheshwari07@gmail.com. Résumé: https://drive.google.com/file/d/10RppnxB6hD42rfWfY2UaftwrW6UB-Fq4/view?usp=drive_link
+Contact: sujalmaheshwari07@gmail.com. Résumé: https://drive.google.com/file/d/1cdZmFz-Dk1aosrFyebiA_M7PCXfzJRX5/view?usp=sharing
 
 ## Site
 
@@ -46,7 +46,7 @@ Contact: sujalmaheshwari07@gmail.com. Résumé: https://drive.google.com/file/d/
 - [GitHub](https://github.com/sujal-maheshwari2004)
 - [LinkedIn](https://linkedin.com/in/sujal-maheshwari)
 - [Hugging Face](https://huggingface.co/MaheshwariSujal)
-- [Résumé](https://drive.google.com/file/d/10RppnxB6hD42rfWfY2UaftwrW6UB-Fq4/view?usp=drive_link)
+- [Résumé](https://drive.google.com/file/d/1cdZmFz-Dk1aosrFyebiA_M7PCXfzJRX5/view?usp=sharing)
 - [Email](mailto:sujalmaheshwari07@gmail.com)
 
 ## Optional

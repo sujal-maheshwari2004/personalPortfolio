@@ -251,6 +251,6 @@ export const links = {
   github: "https://github.com/sujal-maheshwari2004",
   linkedin: "https://linkedin.com/in/sujal-maheshwari",
   email: "mailto:sujalmaheshwari07@gmail.com",
-  resume: "https://drive.google.com/file/d/10RppnxB6hD42rfWfY2UaftwrW6UB-Fq4/view?usp=drive_link",
+  resume: "https://drive.google.com/file/d/1cdZmFz-Dk1aosrFyebiA_M7PCXfzJRX5/view?usp=sharing",
   huggingface: "https://huggingface.co/MaheshwariSujal",
 };
