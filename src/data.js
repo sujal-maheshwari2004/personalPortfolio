@@ -1,10 +1,25 @@
 export const experience = [
   {
+    company: "GIVA",
+    role: "AI Engineer",
+    type: "Full-time",
+    location: "India",
+    period: "Oct 2026 – Present",
+    bullets: [
+      "Built trend-scouting and analytics agents that surface what's moving across the catalogue.",
+      "Developed price-to-unit movement forecasting models to inform pricing and demand decisions.",
+      "Set up competitor monitoring and analysis to track the market continuously.",
+      "Built a data layer that agents and humans use alike, so both work from the same source of truth.",
+      "Created a dense knowledge graph across SKUs to ground agent and human decisions.",
+    ],
+    tags: ["AI Agents", "Forecasting", "Knowledge Graph", "Data Layer"],
+  },
+  {
     company: "BeastLife",
     role: "Artificial Intelligence Intern",
     type: "Internship",
     location: "Gurugram, Haryana · On-site",
-    period: "Apr 2026 – Present",
+    period: "Apr – Sep 2026",
     bullets: [
       "Implementing AI-driven automation across multiple departments within a fast-growing D2C brand.",
       "Designing and deploying workflow automations to improve operational efficiency and scalability.",

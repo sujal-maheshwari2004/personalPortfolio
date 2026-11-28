@@ -6,7 +6,7 @@ import Figure from "@/components/Figure";
 const facts = [
   ["Based in", "Gurugram / Dehradun, India"],
   ["Focus", "LLMs · agentic infra · full-stack"],
-  ["Currently", "AI Intern @ BeastLife"],
+  ["Currently", "AI Engineer @ GIVA"],
   ["Education", "B.Tech CS · AI & DS (final year)"],
 ];
 

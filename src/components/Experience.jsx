@@ -6,6 +6,7 @@ import Figure from "@/components/Figure";
 
 // Each role's Hairline figure (src/figures/<name>.js), shown under the tabs for the active one.
 const FIGURES = {
+  GIVA: "catalogue",
   BeastLife: "gears",
   "STARTHACK.IO": "abacus",
   "Basal AI": "calendar",

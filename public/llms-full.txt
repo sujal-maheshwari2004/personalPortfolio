@@ -2,13 +2,22 @@
 
 > Full-Stack AI Developer building production-grade LLM systems, training language models from scratch, and shipping agentic infrastructure.
 
-Portfolio of Sujal Maheshwari, a final-year B.Tech CS (AI & DS) student, currently Artificial Intelligence Intern at BeastLife (Gurugram, Haryana · On-site). The site is a single-page app: fetching its HTML returns an empty shell, so this file and https://sujalmaheshwari.com/llms-full.txt carry the content as plain text.
+Portfolio of Sujal Maheshwari, a final-year B.Tech CS (AI & DS) student, currently AI Engineer at GIVA (India). The site is a single-page app: fetching its HTML returns an empty shell, so this file and https://sujalmaheshwari.com/llms-full.txt carry the content as plain text.
 
 Contact: sujalmaheshwari07@gmail.com. Résumé: https://drive.google.com/file/d/10RppnxB6hD42rfWfY2UaftwrW6UB-Fq4/view?usp=drive_link
 
 ## Experience
 
-### Artificial Intelligence Intern, BeastLife (Apr 2026 – Present)
+### AI Engineer, GIVA (Oct 2026 – Present)
+India · Full-time
+
+- Built trend-scouting and analytics agents that surface what's moving across the catalogue.
+- Developed price-to-unit movement forecasting models to inform pricing and demand decisions.
+- Set up competitor monitoring and analysis to track the market continuously.
+- Built a data layer that agents and humans use alike, so both work from the same source of truth.
+- Created a dense knowledge graph across SKUs to ground agent and human decisions.
+
+### Artificial Intelligence Intern, BeastLife (Apr – Sep 2026)
 Gurugram, Haryana · On-site · Internship
 
 - Implementing AI-driven automation across multiple departments within a fast-growing D2C brand.
