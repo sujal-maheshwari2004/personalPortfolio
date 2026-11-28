@@ -3,7 +3,7 @@ export const experience = [
     company: "GIVA",
     role: "AI Engineer",
     type: "Full-time",
-    location: "India",
+    location: "Bengaluru",
     period: "Oct 2026 – Present",
     bullets: [
       "Built trend-scouting and analytics agents that surface what's moving across the catalogue.",
